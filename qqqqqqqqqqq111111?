@@ -1,0 +1,21 @@
+// Query to find the top 10 functions with the highest single-minute invocation count.
+from(bucket: "db_project_azure")
+  // 1. Define the exact time range for the analysis.
+  |> range(start: 2019-07-01T00:00:00Z, stop: 2019-07-15T00:00:00Z)
+  // 2. Filter for the specific measurement and field.
+  |> filter(fn: (r) => r._measurement == "invocations" and r._field == "count")
+  // 3. Group the data by each unique function. Each function's data is now a separate table.
+  |> group(columns: ["HashFunction"])
+  // 4. Find the single record with the maximum value (the peak) within each group.
+  |> max(column: "_value")
+  // 5. Ungroup all results into a single table to allow for a global sort.
+  |> group()
+  // 6. Sort the results by the peak value in descending order.
+  |> sort(columns: ["_value"], desc: true)
+  // 7. Limit the output to the top 10 results.
+  |> limit(n: 10)
+  // 8. Rename columns for better readability in the final output.
+  |> rename(columns: {_time: "peak_time", _value: "peak_count"})
+  // 9. Keep only the necessary columns for the final report.
+  |> keep(columns: ["HashFunction", "peak_time", "peak_count"])
+
