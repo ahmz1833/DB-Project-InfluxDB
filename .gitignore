@@ -47,3 +47,12 @@ Thumbs.db
 
 # Log files
 *.log
+
+# Environment variables
+.env
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
