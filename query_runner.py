@@ -421,11 +421,11 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  %(prog)s --path queries/                                    # Run all .flux files in queries/
-  %(prog)s --path queries/01_peak_invocation.flux            # Run single query
-  %(prog)s --path queries/ --pattern "01_*.flux"             # Run queries matching pattern
-  %(prog)s --path queries/ -p bucket=mydata -p start=-24h    # Run with parameters
-  %(prog)s --path queries/ --output-dir results/ -v          # Save results and show details
+  %(prog)s queries/                                   # Run all .flux files in queries/
+  %(prog)s queries/01_peak_invocation.flux            # Run single query
+  %(prog)s queries/ --pattern "01_*.flux"             # Run queries matching pattern
+  %(prog)s queries/ -p bucket=mydata -p start=-24h    # Run with parameters
+  %(prog)s queries/ -o results/ -v                    # Save results and show details
 
 Required Environment Variables:
   INFLUX_TOKEN    - InfluxDB authentication token
@@ -437,9 +437,8 @@ Optional Environment Variables:
         """)
     
     parser.add_argument(
-        "--path", 
+        "path", 
         type=Path, 
-        required=True,
         help="Path to .flux file or directory containing .flux files"
     )
     parser.add_argument(
@@ -449,7 +448,7 @@ Optional Environment Variables:
         help="File pattern to match (default: *.flux)"
     )
     parser.add_argument(
-        "--output-dir", 
+        "-o", "--output-dir", 
         type=Path,
         help="Directory to save query results as CSV files"
     )

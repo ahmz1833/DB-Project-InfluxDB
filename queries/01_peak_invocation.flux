@@ -16,4 +16,4 @@ from(bucket: "${bucket}")
   // Keep only the necessary columns for the final report.
   |> keep(columns: ["HashFunction", "peak_time", "peak_count"])
   // Limit the output to the top N functions as specified by the user.
-  |> top(n: ${top_n})
+  |> top(n: ${top_n}, columns: ["peak_count"])

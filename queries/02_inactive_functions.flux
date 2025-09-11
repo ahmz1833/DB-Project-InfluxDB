@@ -14,5 +14,9 @@ from(bucket: "${bucket}")
   |> sort(columns: ["_time"])
   // Calculate the elapsed time between consecutive invocations.
   |> elapsed(unit: 1m, columnName: "inactive_period_min")
-  // Filter for periods of inactivity greater than or equal to 720 minutes (12 hours).
+  // Output only the HashFunctions with inactive periods greater than 720 minutes (12 hours).
   |> filter(fn: (r) => r.inactive_period_min > 720)
+  // For each function, find the maximum inactive period to report the longest downtime.
+  |> group(columns: ["HashFunction"])
+  |> max(column: "inactive_period_min")
+  |> keep(columns: ["HashFunction", "max_inactive_period_min"])
