@@ -15,4 +15,4 @@ from(bucket: "${bucket}")
   // Calculate the elapsed time between consecutive invocations.
   |> elapsed(unit: 1m, columnName: "inactive_period_min")
   // Filter for periods of inactivity greater than or equal to 720 minutes (12 hours).
-  |> filter(fn: (r) => r.inactive_period_min > 720) // 12 hours = 720 minutes
+  |> filter(fn: (r) => r.inactive_period_min > 720)
