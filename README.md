@@ -2,6 +2,8 @@
 
 A comprehensive database project analyzing Azure Functions telemetry data from Microsoft's public dataset using InfluxDB time-series database.
 
+**Google Drive Folder (which have demonstration video and document) : [Link](https://drive.google.com/drive/folders/12bBjl58RTGtGTVbP_SanL3iVhmDEKhLh?usp=sharing)**
+
 ## Overview
 
 This project analyzes Azure Functions (2019) telemetry data to gain insights into serverless computing workload patterns, performance characteristics, and resource utilization. The analysis covers function invocations, execution durations, and memory consumption patterns using **InfluxDB**, a powerful time-series database optimized for temporal data analysis.
